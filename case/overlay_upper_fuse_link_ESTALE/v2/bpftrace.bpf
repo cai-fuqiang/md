@@ -1,10 +1,12 @@
 #include <linux/path.h>
 #include <linux/dcache.h>
 #include "fs.h"
+#include "fuse_args.h"
 BEGIN
 {
 	@enable_debug = 0;
 	@enable_debug_cpu = -1;
+	@g_fuse_args = 0;
 }
 
 kprobe:do_statx
@@ -83,8 +85,9 @@ kprobe:ovl_revalidate_real
 		$flags = arg1;
 		$weak = arg2;
 		$d_hash_pprev = $upper_dentry->d_hash.pprev;
-		printf("ovl_revalidate_real dentry_name(%s) flags(%d) weak(%d) hash_pprev(%lx)\n",
+		printf("ovl_revalidate_real dentry_name(%s) d_flags(%d) pflags(%d) weak(%d) hash_pprev(%lx)\n",
 			str($upper_dentry->__d_name.name),
+			$upper_dentry->d_flags,
 			$flags,
 			$weak,
 			$d_hash_pprev);
@@ -101,16 +104,51 @@ kprobe:fuse_dentry_revalidate
 		$name = (struct qstr *)arg1;
 		$dentry = (struct dentry *)arg2;
 		$flags = arg3;
-		printf("fuse_dentry_revalidate name(%s) dentry_name(%s) flags(%d) ",
+		$fuse_inode_1 = (struct fuse_inode_1 *)($dentry->d_inode);
+		$fuse_inode_state = (struct fuse_inode_state *)($dentry->d_inode);
+		$fuse_dentry = (struct fuse_dentry *)($dentry->d_fsdata);
+		printf("fuse_dentry_revalidate dentry(%lx) name(%s) dentry_name(%s) flags(%d)\n",
+			$dentry,
 			str($name->name), str($dentry->__d_name.name), $flags);
+		printf("fuse_dentry_revalidate nodeid(%lx) state(%lx) inode(%lx)\n",
+			$fuse_inode_1->nodeid, $fuse_inode_state->state, $fuse_inode_1);
+		printf("fuse_dentry_revalidate fuse dentry time %llu, jiffies(%llu)\n",
+				$fuse_dentry->time,
+				*kaddr("jiffies"));
 	}
 }
 
 kretprobe:fuse_dentry_revalidate
 {
 	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
-		printf("return(%d)\n", retval);
+		printf("fuse_dentry_revalidate return(%d)\n", retval);
 	}
 
 }
+kprobe:__fuse_simple_request
+{
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+		@g_fuse_args = arg2;
+	}
 
+}
+kretprobe:__fuse_simple_request
+{
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+		printf("fuse_simple_request ret = %d\n", retval);
+	}
+}
+
+kprobe:fuse_chan_queue_forget
+{
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+		$fuse_args = (struct fuse_args *)@g_fuse_args;
+		$fuse_entry_out = (struct fuse_entry_out *)($fuse_args->out_args[0].value);
+		//printf("fuse_args(%lx)->nodeid(%lx) fuse_args->out_args[0](%lx)\n",
+		//	$fuse_args,
+		//	$fuse_args->nodeid,
+		//	$fuse_args->out_args[0].size);
+		printf("fuse_chan_queue_forget fuse_args->nodeid(%lx) fuse_entry_out->nodeid(%lx)\n",
+			$fuse_args->nodeid, $fuse_entry_out->nodeid);
+	}
+}

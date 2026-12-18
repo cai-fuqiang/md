@@ -1,0 +1,578 @@
+# tracer: function_graph
+#
+# CPU  DURATION                  FUNCTION CALLS
+# |     |   |                     |   |   |   |
+ 24)               |  do_statx() {
+ 24)               |    vfs_statx() {
+ 24)               |      filename_lookup() {
+ 24)               |        path_lookupat() {
+ 24)   0.803 us    |          path_init();
+ 24)               |          link_path_walk() {
+ 24)               |            inode_permission() {
+ 24)               |              ovl_permission [overlay]() {
+ 24)   0.340 us    |                ovl_inode_upper [overlay]();
+ 24)   0.685 us    |                ovl_i_path_real [overlay]();
+ 24)               |                generic_permission() {
+ 24)   0.108 us    |                  make_vfsuid();
+ 24)   0.478 us    |                }
+ 24)   0.209 us    |                ovl_override_creds [overlay]();
+ 24)               |                inode_permission() {
+ 24)               |                  fuse_permission [fuse]() {
+ 24)   0.423 us    |                    fuse_allow_current_process [fuse]();
+ 24)   0.980 us    |                  }
+ 24)               |                  security_inode_permission() {
+ 24)   0.111 us    |                    bpf_lsm_inode_permission();
+ 24)   0.369 us    |                  }
+ 24)   2.433 us    |                }
+ 24)   5.570 us    |              }
+ 24)               |              security_inode_permission() {
+ 24)   0.113 us    |                bpf_lsm_inode_permission();
+ 24)   0.353 us    |              }
+ 24)   6.581 us    |            }
+ 24)   0.109 us    |            make_vfsuid();
+ 24)   7.401 us    |          }
+ 24)               |          lookup_fast() {
+ 24)   0.320 us    |            __d_lookup_rcu();
+ 24)               |            ovl_dentry_revalidate [overlay]() {
+ 24)               |              ovl_dentry_revalidate_common [overlay]() {
+ 24)   0.107 us    |                ovl_i_dentry_upper [overlay]();
+ 24)               |                ovl_revalidate_real [overlay]() {
+ 24)   0.173 us    |                  take_dentry_name_snapshot();
+ 24)   0.230 us    |                  fuse_dentry_revalidate [fuse]();
+ 24)   0.109 us    |                  release_dentry_name_snapshot();
+ 24)   1.315 us    |                }
+ 24)   2.026 us    |              }
+ 24)   2.344 us    |            }
+ 24)               |            try_to_unlazy_next() {
+ 24)   0.311 us    |              __legitimize_mnt();
+ 24)   0.701 us    |            }
+ 24)               |            ovl_dentry_revalidate [overlay]() {
+ 24)               |              ovl_dentry_revalidate_common [overlay]() {
+ 24)   0.110 us    |                ovl_i_dentry_upper [overlay]();
+ 24)               |                ovl_revalidate_real [overlay]() {
+ 24)   0.245 us    |                  dget_parent();
+ 24)   0.113 us    |                  take_dentry_name_snapshot();
+ 24)               |                  fuse_dentry_revalidate [fuse]() {
+ 24)               |                    fuse_alloc_forget [fuse]() {
+ 24)   0.186 us    |                      __kmalloc_cache_noprof();
+ 24)   0.422 us    |                    }
+ 24)   0.123 us    |                    fuse_lookup_init [fuse]();
+ 24)               |                    __fuse_simple_request [fuse]() {
+ 24)               |                      fuse_fill_creds.isra.0 [fuse]() {
+ 24)   0.116 us    |                        from_vfsuid();
+ 24)   0.118 us    |                        from_vfsgid();
+ 24)   0.149 us    |                        pid_nr_ns();
+ 24)               |                        from_kuid() {
+ 24)   0.111 us    |                          map_id_range_up();
+ 24)   0.349 us    |                        }
+ 24)               |                        from_kgid() {
+ 24)   0.114 us    |                          map_id_range_up();
+ 24)   0.346 us    |                        }
+ 24)   2.004 us    |                      }
+ 24)               |                      fuse_chan_send [fuse]() {
+ 24)               |                        fuse_get_req [fuse]() {
+ 24)   0.113 us    |                          fuse_block_alloc [fuse]();
+ 24)               |                          fuse_request_alloc [fuse]() {
+ 24)               |                            kmem_cache_alloc_noprof() {
+ 24)               |                              __pcs_replace_empty_main() {
+ 24)   0.206 us    |                                barn_replace_empty_sheaf();
+ 24)   0.127 us    |                                barn_get_empty_sheaf();
+ 24)   0.282 us    |                                __kmalloc_flags_noprof();
+ 24)               |                                refill_objects() {
+ 24)               |                                  __refill_objects_node() {
+ 24)               |                                    get_partial_node_bulk.constprop.0() {
+ 24)   0.275 us    |                                      _raw_spin_lock_irqsave();
+ 24)   0.116 us    |                                      _raw_spin_unlock_irqrestore();
+ 24)   1.005 us    |                                    }
+ 24)   2.409 us    |                                  }
+ 24)               |                                  __refill_objects_any() {
+ 24)   0.122 us    |                                    mempolicy_slab_node();
+ 24)   0.626 us    |                                  }
+ 24)               |                                  new_slab() {
+ 24)               |                                    allocate_slab() {
+ 24)               |                                      __alloc_frozen_pages_noprof() {
+ 24)               |                                        get_page_from_freelist() {
+ 24)   0.222 us    |                                          __zone_watermark_ok();
+ 24)   0.112 us    |                                          _raw_spin_trylock();
+ 24)   0.109 us    |                                          _raw_spin_unlock();
+ 24)               |                                          prep_new_page() {
+ 24)   0.122 us    |                                            __prep_compound_page();
+ 24)   0.418 us    |                                          }
+ 24)   1.794 us    |                                        }
+ 24)   2.119 us    |                                      }
+ 24)   0.180 us    |                                      alloc_slab_obj_exts_early.constprop.0();
+ 24)   0.110 us    |                                      mod_node_page_state();
+ 24)   3.044 us    |                                    }
+ 24)   3.450 us    |                                  }
+ 24)               |                                  alloc_from_new_slab() {
+ 24)   0.108 us    |                                    fixup_red_left();
+ 24)               |                                    __get_random_u32_below() {
+ 24)               |                                      get_random_u32() {
+ 24)               |                                        _get_random_bytes() {
+ 24)               |                                          crng_make_state() {
+ 24)               |                                            crng_fast_key_erasure() {
+ 24)               |                                              chacha_block_generic() {
+ 24)   0.295 us    |                                                chacha_permute();
+ 24)   0.584 us    |                                              }
+ 24)   0.877 us    |                                            }
+ 24)   1.154 us    |                                          }
+ 24)               |                                          chacha_block_generic() {
+ 24)   0.293 us    |                                            chacha_permute();
+ 24)   0.571 us    |                                          }
+ 24)   2.275 us    |                                        }
+ 24)   2.630 us    |                                      }
+ 24)   2.956 us    |                                    }
+ 24)   4.166 us    |                                  }
+ 24)               |                                  new_slab() {
+ 24)               |                                    allocate_slab() {
+ 24)               |                                      __alloc_frozen_pages_noprof() {
+ 24)               |                                        get_page_from_freelist() {
+ 24)   0.107 us    |                                          __zone_watermark_ok();
+ 24)   0.110 us    |                                          _raw_spin_trylock();
+ 24)   0.110 us    |                                          _raw_spin_unlock();
+ 24)               |                                          prep_new_page() {
+ 24)   0.169 us    |                                            __prep_compound_page();
+ 24)   0.401 us    |                                          }
+ 24)   1.471 us    |                                        }
+ 24)   1.725 us    |                                      }
+ 24)   0.112 us    |                                      alloc_slab_obj_exts_early.constprop.0();
+ 24)   0.112 us    |                                      mod_node_page_state();
+ 24)   2.484 us    |                                    }
+ 24)   2.731 us    |                                  }
+ 24)               |                                  alloc_from_new_slab() {
+ 24)   0.111 us    |                                    fixup_red_left();
+ 24)               |                                    __get_random_u32_below() {
+ 24)   0.136 us    |                                      get_random_u32();
+ 24)   0.377 us    |                                    }
+ 24)   0.113 us    |                                    _raw_spin_lock_irqsave();
+ 24)   0.111 us    |                                    _raw_spin_unlock_irqrestore();
+ 24)   5.478 us    |                                  }
+ 24) + 20.323 us   |                                }
+ 24) + 21.987 us   |                              }
+ 24) + 22.584 us   |                            }
+ 24)   0.114 us    |                            __init_waitqueue_head();
+ 24) + 23.260 us   |                          }
+ 24) + 23.872 us   |                        }
+ 24)   0.130 us    |                        fuse_args_to_req [fuse]();
+ 24)               |                        fuse_dev_queue_req [fuse]() {
+ 24)   0.184 us    |                          _raw_spin_lock();
+ 24)               |                          __wake_up_sync() {
+ 24)   0.127 us    |                            _raw_spin_lock_irqsave();
+ 24)               |                            __wake_up_common() {
+ 24)               |                              autoremove_wake_function() {
+ 24)               |                                default_wake_function() {
+ 24)               |                                  try_to_wake_up() {
+ 24)   0.251 us    |                                    _raw_spin_lock_irqsave();
+ 24)               |                                    select_task_rq_fair() {
+ 24)   0.117 us    |                                      wake_affine();
+ 24)               |                                      select_idle_sibling() {
+ 24)   0.125 us    |                                        choose_idle_cpu();
+ 24)   0.131 us    |                                        cpus_share_cache();
+ 24)   0.115 us    |                                        cpus_share_cache();
+ 24)   0.143 us    |                                        choose_idle_cpu();
+ 24)   1.350 us    |                                      }
+ 24)   2.029 us    |                                    }
+ 24)               |                                    set_task_cpu() {
+ 24)               |                                      migrate_task_rq_fair() {
+ 24)               |                                        remove_entity_load_avg() {
+ 24)   0.409 us    |                                          __update_load_avg_blocked_se();
+ 24)   0.223 us    |                                          _raw_spin_lock_irqsave();
+ 24)   0.117 us    |                                          _raw_spin_unlock_irqrestore();
+ 24)   1.553 us    |                                        }
+ 24)   1.964 us    |                                      }
+ 24)   0.180 us    |                                      set_task_rq_fair();
+ 24)   2.860 us    |                                    }
+ 24)               |                                    ttwu_queue_wakelist() {
+ 24)               |                                      __smp_call_single_queue() {
+ 24)   0.181 us    |                                        call_function_single_prep_ipi();
+ 24)   0.490 us    |                                      }
+ 24)   1.007 us    |                                    }
+ 24)   0.123 us    |                                    _raw_spin_unlock_irqrestore();
+ 24)   8.071 us    |                                  }
+ 24)   8.322 us    |                                }
+ 24)   8.656 us    |                              }
+ 24)   9.099 us    |                            }
+ 24)   0.119 us    |                            _raw_spin_unlock_irqrestore();
+ 24)   9.834 us    |                          }
+ 24)   0.120 us    |                          kill_fasync();
+ 24)   0.109 us    |                          _raw_spin_unlock();
+ 24) + 10.932 us   |                        }
+ 24)               |                        request_wait_answer [fuse]() {
+ 24)   0.113 us    |                          init_wait_entry();
+ 24)               |                          prepare_to_wait_event() {
+ 24)   0.110 us    |                            _raw_spin_lock_irqsave();
+ 24)   0.110 us    |                            _raw_spin_unlock_irqrestore();
+ 24)   0.635 us    |                          }
+ 24)               |                          schedule() {
+ 24)   0.162 us    |                            rcu_note_context_switch();
+ 24)   0.110 us    |                            migrate_disable_switch.isra.0();
+ 24)   0.114 us    |                            _raw_spin_lock();
+ 24)               |                            update_rq_clock() {
+ 24)               |                              update_rq_clock_task() {
+ 24)               |                                update_irq_load_avg() {
+ 24)   0.106 us    |                                  arch_scale_cpu_capacity();
+ 24)   0.426 us    |                                }
+ 24)   0.105 us    |                                arch_scale_cpu_capacity();
+ 24)   0.932 us    |                              }
+ 24)   1.196 us    |                            }
+ 24)               |                            try_to_block_task.constprop.0.isra.0() {
+ 24)               |                              dequeue_task_fair() {
+ 24)               |                                __dequeue_task() {
+ 24)               |                                  update_curr() {
+ 24)               |                                    update_se() {
+ 24)   0.111 us    |                                      _raw_spin_lock();
+ 24)   0.105 us    |                                      _raw_spin_unlock();
+ 24)   0.136 us    |                                      invalid_llc_nr.isra.0();
+ 24)   0.131 us    |                                      cpuacct_charge();
+ 24)   1.289 us    |                                    }
+ 24)               |                                    dl_server_update() {
+ 24)   0.151 us    |                                      update_curr_dl_se();
+ 24)   0.417 us    |                                    }
+ 24)   2.188 us    |                                  }
+ 24)   0.117 us    |                                  avg_vruntime();
+ 24)   0.125 us    |                                  entity_lag.isra.0();
+ 24)   0.115 us    |                                  vruntime_eligible();
+ 24)               |                                  dequeue_hierarchy() {
+ 24)               |                                    update_curr() {
+ 24)   0.123 us    |                                      update_se();
+ 24)   0.360 us    |                                    }
+ 24)               |                                    dequeue_entity() {
+ 24)               |                                      __update_load_avg_se() {
+ 24)   0.122 us    |                                        __accumulate_pelt_segments();
+ 24)   0.471 us    |                                      }
+ 24)               |                                      __update_load_avg_cfs_rq() {
+ 24)   0.110 us    |                                        __accumulate_pelt_segments();
+ 24)   0.448 us    |                                      }
+ 24)   0.120 us    |                                      account_llc_dequeue();
+ 24)   1.841 us    |                                    }
+ 24)               |                                    update_curr() {
+ 24)   0.139 us    |                                      update_se();
+ 24)   0.391 us    |                                    }
+ 24)               |                                    dequeue_entity() {
+ 24)               |                                      __update_load_avg_se() {
+ 24)   0.107 us    |                                        __accumulate_pelt_segments();
+ 24)   0.420 us    |                                      }
+ 24)               |                                      __update_load_avg_cfs_rq() {
+ 24)   0.182 us    |                                        __accumulate_pelt_segments();
+ 24)   0.489 us    |                                      }
+ 24)   1.378 us    |                                    }
+ 24)   4.670 us    |                                  }
+ 24)   8.104 us    |                                }
+ 24)   8.457 us    |                              }
+ 24)   8.787 us    |                            }
+ 24)               |                            pick_task_fair() {
+ 24)               |                              sched_balance_newidle() {
+ 24)   0.110 us    |                                __msecs_to_jiffies();
+ 24)   0.506 us    |                              }
+ 24)   0.819 us    |                            }
+ 24)   0.162 us    |                            pick_task_idle();
+ 24)   0.169 us    |                            put_prev_task_fair();
+ 24)               |                            set_next_task_idle() {
+ 24)   0.111 us    |                              __update_idle_core();
+ 24)   0.391 us    |                            }
+ 24)   0.113 us    |                            psi_account_irqtime();
+ 24)   0.519 us    |                            __traceiter_sched_switch();
+ 24)               |                            update_fpu_state_and_flag() {
+ 24)   0.171 us    |                              save_fpregs_to_fpstate();
+ 24)   0.449 us    |                            }
+ 24)               |                            finish_task_switch.isra.0() {
+ 24)   0.133 us    |                              _raw_spin_unlock();
+ 24)   0.468 us    |                            }
+ 24) + 55.223 us   |                          }
+ 24)   0.122 us    |                          finish_wait();
+ 24) + 56.973 us   |                        }
+ 24)               |                        fuse_put_request [fuse]() {
+ 24)   0.153 us    |                          kmem_cache_free();
+ 24)   0.500 us    |                        }
+ 24) + 94.149 us   |                      }
+ 24) + 96.685 us   |                    }
+ 24)               |                    fuse_chan_queue_forget [fuse]() {
+ 24)               |                      fuse_dev_queue_forget [fuse]() {
+ 24)   0.157 us    |                        _raw_spin_lock();
+ 24)               |                        __wake_up() {
+ 24)   0.115 us    |                          _raw_spin_lock_irqsave();
+ 24)               |                          __wake_up_common() {
+ 24)               |                            autoremove_wake_function() {
+ 24)               |                              default_wake_function() {
+ 24)               |                                try_to_wake_up() {
+ 24)   0.212 us    |                                  _raw_spin_lock_irqsave();
+ 24)               |                                  select_task_rq_fair() {
+ 24)   0.143 us    |                                    wake_affine();
+ 24)               |                                    select_idle_sibling() {
+ 24)   0.170 us    |                                      choose_idle_cpu();
+ 24)   0.438 us    |                                    }
+ 24)   0.965 us    |                                  }
+ 24)               |                                  ttwu_queue_wakelist() {
+ 24)               |                                    __smp_call_single_queue() {
+ 24)   0.264 us    |                                      call_function_single_prep_ipi();
+ 24)   0.590 us    |                                    }
+ 24)   0.947 us    |                                  }
+ 24)   0.115 us    |                                  _raw_spin_unlock_irqrestore();
+ 24)   3.240 us    |                                }
+ 24)   3.536 us    |                              }
+ 24)   3.807 us    |                            }
+ 24)   4.144 us    |                          }
+ 24)   0.110 us    |                          _raw_spin_unlock_irqrestore();
+ 24)   4.861 us    |                        }
+ 24)   0.120 us    |                        kill_fasync();
+ 24)   0.107 us    |                        _raw_spin_unlock();
+ 24)   5.899 us    |                      }
+ 24)   6.227 us    |                    }
+ 24) ! 104.538 us  |                  }
+ 24)   0.108 us    |                  release_dentry_name_snapshot();
+ 24)   0.186 us    |                  dput();
+ 24)               |                  d_invalidate() {
+ 24)   0.113 us    |                    _raw_spin_lock();
+ 24)   0.110 us    |                    _raw_spin_unlock();
+ 24)   0.590 us    |                  }
+ 24) ! 106.796 us  |                }
+ 24) ! 107.297 us  |              }
+ 24) ! 107.515 us  |            }
+ 24)   0.130 us    |            dput();
+ 24) ! 112.080 us  |          }
+ 24)   0.122 us    |          link_path_walk();
+ 24)               |          terminate_walk() {
+ 24)   0.136 us    |            dput();
+ 24)   0.216 us    |            mntput();
+ 24)   0.726 us    |          }
+ 24) ! 122.363 us  |        }
+ 24)               |        path_lookupat() {
+ 24)               |          path_init() {
+ 24)   0.107 us    |            _raw_spin_lock();
+ 24)   0.108 us    |            mntget();
+ 24)   0.173 us    |            _raw_spin_unlock();
+ 24)   0.973 us    |          }
+ 24)               |          link_path_walk() {
+ 24)               |            inode_permission() {
+ 24)               |              ovl_permission [overlay]() {
+ 24)   0.122 us    |                ovl_inode_upper [overlay]();
+ 24)   0.216 us    |                ovl_i_path_real [overlay]();
+ 24)               |                generic_permission() {
+ 24)   0.111 us    |                  make_vfsuid();
+ 24)   0.477 us    |                }
+ 24)   0.106 us    |                ovl_override_creds [overlay]();
+ 24)               |                inode_permission() {
+ 24)               |                  fuse_permission [fuse]() {
+ 24)   0.141 us    |                    fuse_allow_current_process [fuse]();
+ 24)   0.392 us    |                  }
+ 24)               |                  security_inode_permission() {
+ 24)   0.109 us    |                    bpf_lsm_inode_permission();
+ 24)   0.346 us    |                  }
+ 24)   1.120 us    |                }
+ 24)   2.804 us    |              }
+ 24)               |              security_inode_permission() {
+ 24)   0.109 us    |                bpf_lsm_inode_permission();
+ 24)   0.347 us    |              }
+ 24)   3.888 us    |            }
+ 24)   0.110 us    |            make_vfsuid();
+ 24)   4.432 us    |          }
+ 24)               |          lookup_fast() {
+ 24)               |            __d_lookup() {
+ 24)   0.112 us    |              _raw_spin_lock();
+ 24)   0.146 us    |              d_same_name();
+ 24)   0.111 us    |              _raw_spin_unlock();
+ 24)   0.903 us    |            }
+ 24)               |            ovl_dentry_revalidate [overlay]() {
+ 24)               |              ovl_dentry_revalidate_common [overlay]() {
+ 24)   0.112 us    |                ovl_i_dentry_upper [overlay]();
+ 24)               |                ovl_revalidate_real [overlay]() {
+ 24)   0.136 us    |                  dget_parent();
+ 24)   0.124 us    |                  take_dentry_name_snapshot();
+ 24)               |                  fuse_dentry_revalidate [fuse]() {
+ 24)               |                    fuse_alloc_forget [fuse]() {
+ 24)   0.154 us    |                      __kmalloc_cache_noprof();
+ 24)   0.454 us    |                    }
+ 24)   0.121 us    |                    fuse_lookup_init [fuse]();
+ 24)               |                    __fuse_simple_request [fuse]() {
+ 24)               |                      fuse_fill_creds.isra.0 [fuse]() {
+ 24)   0.113 us    |                        from_vfsuid();
+ 24)   0.116 us    |                        from_vfsgid();
+ 24)   0.111 us    |                        pid_nr_ns();
+ 24)               |                        from_kuid() {
+ 24)   0.118 us    |                          map_id_range_up();
+ 24)   0.351 us    |                        }
+ 24)               |                        from_kgid() {
+ 24)   0.111 us    |                          map_id_range_up();
+ 24)   0.336 us    |                        }
+ 24)   1.806 us    |                      }
+ 24)               |                      fuse_chan_send [fuse]() {
+ 24)               |                        fuse_get_req [fuse]() {
+ 24)   0.120 us    |                          fuse_block_alloc [fuse]();
+ 24)               |                          fuse_request_alloc [fuse]() {
+ 24)   0.164 us    |                            kmem_cache_alloc_noprof();
+ 24)   0.110 us    |                            __init_waitqueue_head();
+ 24)   0.634 us    |                          }
+ 24)   1.149 us    |                        }
+ 24)   0.123 us    |                        fuse_args_to_req [fuse]();
+ 24)               |                        fuse_dev_queue_req [fuse]() {
+ 24)   0.224 us    |                          _raw_spin_lock();
+ 24)               |                          __wake_up_sync() {
+ 24)   0.124 us    |                            _raw_spin_lock_irqsave();
+ 24)               |                            __wake_up_common() {
+ 24)               |                              autoremove_wake_function() {
+ 24)               |                                default_wake_function() {
+ 24)               |                                  try_to_wake_up() {
+ 24)   0.272 us    |                                    _raw_spin_lock_irqsave();
+ 24)               |                                    select_task_rq_fair() {
+ 24)   0.114 us    |                                      wake_affine();
+ 24)               |                                      select_idle_sibling() {
+ 24)   0.129 us    |                                        choose_idle_cpu();
+ 24)   0.170 us    |                                        cpus_share_cache();
+ 24)   0.112 us    |                                        cpus_share_cache();
+ 24)   0.129 us    |                                        choose_idle_cpu();
+ 24)   1.339 us    |                                      }
+ 24)   1.902 us    |                                    }
+ 24)               |                                    set_task_cpu() {
+ 24)               |                                      migrate_task_rq_fair() {
+ 24)               |                                        remove_entity_load_avg() {
+ 24)   0.280 us    |                                          __update_load_avg_blocked_se();
+ 24)   0.111 us    |                                          _raw_spin_lock_irqsave();
+ 24)   0.119 us    |                                          _raw_spin_unlock_irqrestore();
+ 24)   1.117 us    |                                        }
+ 24)   1.447 us    |                                      }
+ 24)   0.110 us    |                                      set_task_rq_fair();
+ 24)   2.012 us    |                                    }
+ 24)               |                                    ttwu_queue_wakelist() {
+ 24)               |                                      __smp_call_single_queue() {
+ 24)   0.152 us    |                                        call_function_single_prep_ipi();
+ 24)   0.459 us    |                                      }
+ 24)   0.841 us    |                                    }
+ 24)   0.112 us    |                                    _raw_spin_unlock_irqrestore();
+ 24)   6.101 us    |                                  }
+ 24)   6.326 us    |                                }
+ 24)   6.570 us    |                              }
+ 24)   6.908 us    |                            }
+ 24)   0.110 us    |                            _raw_spin_unlock_irqrestore();
+ 24)   7.628 us    |                          }
+ 24)   0.108 us    |                          kill_fasync();
+ 24)   0.105 us    |                          _raw_spin_unlock();
+ 24)   8.690 us    |                        }
+ 24)               |                        request_wait_answer [fuse]() {
+ 24)   0.109 us    |                          init_wait_entry();
+ 24)               |                          prepare_to_wait_event() {
+ 24)   0.111 us    |                            _raw_spin_lock_irqsave();
+ 24)   0.110 us    |                            _raw_spin_unlock_irqrestore();
+ 24)   0.610 us    |                          }
+ 24)               |                          schedule() {
+ 24)   0.118 us    |                            rcu_note_context_switch();
+ 24)   0.112 us    |                            migrate_disable_switch.isra.0();
+ 24)   0.108 us    |                            _raw_spin_lock();
+ 24)               |                            update_rq_clock() {
+ 24)               |                              update_rq_clock_task() {
+ 24)   0.105 us    |                                arch_scale_cpu_capacity();
+ 24)   0.369 us    |                              }
+ 24)   0.628 us    |                            }
+ 24)               |                            try_to_block_task.constprop.0.isra.0() {
+ 24)               |                              dequeue_task_fair() {
+ 24)               |                                __dequeue_task() {
+ 24)               |                                  update_curr() {
+ 24)               |                                    update_se() {
+ 24)   0.108 us    |                                      _raw_spin_lock();
+ 24)   0.109 us    |                                      _raw_spin_unlock();
+ 24)   0.118 us    |                                      invalid_llc_nr.isra.0();
+ 24)   0.110 us    |                                      cpuacct_charge();
+ 24)   1.136 us    |                                    }
+ 24)               |                                    dl_server_update() {
+ 24)   0.117 us    |                                      update_curr_dl_se();
+ 24)   0.344 us    |                                    }
+ 24)   1.857 us    |                                  }
+ 24)   0.123 us    |                                  avg_vruntime();
+ 24)   0.109 us    |                                  entity_lag.isra.0();
+ 24)   0.115 us    |                                  vruntime_eligible();
+ 24)               |                                  dequeue_hierarchy() {
+ 24)               |                                    update_curr() {
+ 24)   0.126 us    |                                      update_se();
+ 24)   0.370 us    |                                    }
+ 24)               |                                    dequeue_entity() {
+ 24)   0.154 us    |                                      __update_load_avg_se();
+ 24)   0.137 us    |                                      __update_load_avg_cfs_rq();
+ 24)   0.117 us    |                                      account_llc_dequeue();
+ 24)   0.967 us    |                                    }
+ 24)               |                                    update_curr() {
+ 24)   0.130 us    |                                      update_se();
+ 24)   0.372 us    |                                    }
+ 24)               |                                    dequeue_entity() {
+ 24)   0.143 us    |                                      __update_load_avg_se();
+ 24)   0.118 us    |                                      __update_load_avg_cfs_rq();
+ 24)   0.698 us    |                                    }
+ 24)   6.641 us    |                                  }
+ 24)   9.701 us    |                                }
+ 24)   9.993 us    |                              }
+ 24) + 10.301 us   |                            }
+ 24)               |                            pick_task_fair() {
+ 24)               |                              sched_balance_newidle() {
+ 24)   0.110 us    |                                __msecs_to_jiffies();
+ 24)   0.406 us    |                              }
+ 24)   0.637 us    |                            }
+ 24)   0.110 us    |                            pick_task_idle();
+ 24)   0.123 us    |                            put_prev_task_fair();
+ 24)               |                            set_next_task_idle() {
+ 24)   0.107 us    |                              __update_idle_core();
+ 24)   0.460 us    |                            }
+ 24)   0.160 us    |                            psi_account_irqtime();
+ 24)   0.211 us    |                            __traceiter_sched_switch();
+ 24)               |                            finish_task_switch.isra.0() {
+ 24)   0.127 us    |                              _raw_spin_unlock();
+ 24)   0.425 us    |                            }
+ 24) + 37.383 us   |                          }
+ 24)   0.131 us    |                          finish_wait();
+ 24) + 38.941 us   |                        }
+ 24)               |                        fuse_put_request [fuse]() {
+ 24)   0.121 us    |                          kmem_cache_free();
+ 24)   0.453 us    |                        }
+ 24) + 50.192 us   |                      }
+ 24) + 52.360 us   |                    }
+ 24)               |                    fuse_chan_queue_forget [fuse]() {
+ 24)               |                      fuse_dev_queue_forget [fuse]() {
+ 24)   0.155 us    |                        _raw_spin_lock();
+ 24)               |                        __wake_up() {
+ 24)   0.107 us    |                          _raw_spin_lock_irqsave();
+ 24)               |                          __wake_up_common() {
+ 24)               |                            autoremove_wake_function() {
+ 24)               |                              default_wake_function() {
+ 24)               |                                try_to_wake_up() {
+ 24)   0.105 us    |                                  _raw_spin_lock_irqsave();
+ 24)               |                                  select_task_rq_fair() {
+ 24)   0.143 us    |                                    wake_affine();
+ 24)               |                                    select_idle_sibling() {
+ 24)   0.107 us    |                                      choose_idle_cpu();
+ 24)   0.358 us    |                                    }
+ 24)   0.883 us    |                                  }
+ 24)               |                                  ttwu_queue_wakelist() {
+ 24)               |                                    __smp_call_single_queue() {
+ 24)   0.162 us    |                                      call_function_single_prep_ipi();
+ 24)   0.469 us    |                                    }
+ 24)   0.790 us    |                                  }
+ 24)   0.111 us    |                                  _raw_spin_unlock_irqrestore();
+ 24)   2.574 us    |                                }
+ 24)   2.797 us    |                              }
+ 24)   3.039 us    |                            }
+ 24)   3.397 us    |                          }
+ 24)   0.107 us    |                          _raw_spin_unlock_irqrestore();
+ 24)   4.102 us    |                        }
+ 24)   0.110 us    |                        kill_fasync();
+ 24)   0.111 us    |                        _raw_spin_unlock();
+ 24)   5.221 us    |                      }
+ 24)   5.500 us    |                    }
+ 24) + 59.233 us   |                  }
+ 24)   0.110 us    |                  release_dentry_name_snapshot();
+ 24)   0.125 us    |                  dput();
+ 24)               |                  d_invalidate() {
+ 24)   0.107 us    |                    _raw_spin_lock();
+ 24)   0.109 us    |                    _raw_spin_unlock();
+ 24)   0.567 us    |                  }
+ 24) + 61.317 us   |                }
+ 24) + 61.825 us   |              }
+ 24) + 62.041 us   |            }
+ 24)   0.132 us    |            dput();
+ 24) + 63.634 us   |          }
+ 24)   0.127 us    |          link_path_walk();
+ 24)               |          terminate_walk() {
+ 24)   0.121 us    |            dput();
+ 24)   0.116 us    |            mntput();
+ 24)   0.602 us    |          }
+ 24) + 70.704 us   |        }
+ 24) ! 193.653 us  |      }
+ 24) ! 194.217 us  |    }
+ 24) ! 196.287 us  |  }
+

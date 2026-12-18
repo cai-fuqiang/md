@@ -1,0 +1,116 @@
+#include <linux/path.h>
+#include <linux/dcache.h>
+#include "fs.h"
+BEGIN
+{
+	@enable_debug = 0;
+	@enable_debug_cpu = -1;
+}
+
+kprobe:do_statx
+{
+	$filename_1 = (struct filename *)arg1;
+	if (str($filename_1->head.name) == "link1.txt") {
+		printf("do_statx name %s\n", str($filename_1->head.name));
+		@enable_debug = 1;
+		@enable_debug_cpu = cpu;
+	}
+}
+
+kretprobe:do_statx
+{
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+		@enable_debug_cpu = -1;
+		@enable_debug = 0;
+		printf("do_statx return %d\n", retval);
+	}
+}
+
+kfunc:vmlinux:path_lookupat
+{
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+               if (args.path == 0) {
+                   printf("path_lookupat flags=%u path=NULL\n", args.flags);
+                   return;
+               }
+	       printf("path_lookupat flags=%u name=%s pathname(%s)\n",
+                   args.flags,
+                   str(args.path->dentry->__d_name.name),
+		   str(args.nd->pathname));
+
+	}
+}
+
+kretprobe:path_lookupat
+{
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+		printf("path_lookupat retval %d\n", retval);
+	}
+}
+
+kprobe:lookup_fast
+{
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+		$nd = (struct nameidata *)arg0;
+		printf("loopup_fast dentry %s\n", str($nd->path.dentry->__d_name.name));
+	}
+}
+
+
+
+kprobe:ovl_dentry_revalidate
+{
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+		$name = (struct qstr *)arg1;
+		$dentry = (struct dentry *)arg2;
+		$flags = arg3;
+		printf("ovl_dentry_revalidate name(%s) dentry_name(%s) flags(%u)\n",
+			str($name->name), str($dentry->__d_name.name), $flags);
+	}
+}
+
+kretprobe:ovl_dentry_revalidate {
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+		printf("ovl_dentry_revalidate retval(%d)\n",
+			retval);
+			
+	}
+}
+kprobe:ovl_revalidate_real
+{
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+		$upper_dentry = (struct dentry *)arg0;
+		$flags = arg1;
+		$weak = arg2;
+		$d_hash_pprev = $upper_dentry->d_hash.pprev;
+		printf("ovl_revalidate_real dentry_name(%s) flags(%d) weak(%d) hash_pprev(%lx)\n",
+			str($upper_dentry->__d_name.name),
+			$flags,
+			$weak,
+			$d_hash_pprev);
+	}
+}
+kretprobe:ovl_revalidate_real {
+	printf("ovl_revalidate_real retval(%d)\n",
+		retval);
+}
+
+kprobe:fuse_dentry_revalidate
+{
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+		$name = (struct qstr *)arg1;
+		$dentry = (struct dentry *)arg2;
+		$flags = arg3;
+		printf("fuse_dentry_revalidate name(%s) dentry_name(%s) flags(%d) ",
+			str($name->name), str($dentry->__d_name.name), $flags);
+	}
+}
+
+kretprobe:fuse_dentry_revalidate
+{
+	if (@enable_debug == 1 && @enable_debug_cpu == (int64)cpu) {
+		printf("return(%d)\n", retval);
+	}
+
+}
+
